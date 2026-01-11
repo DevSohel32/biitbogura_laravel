@@ -1,7 +1,7 @@
 ﻿@extends('backend.admin.layout.master')
 
 @section('content')
-<div class="px-8 py-6">
+          <div class="px-8 py-6">
             <div class="mb-8">
               <div class="flex items-center justify-between">
                 <div>
