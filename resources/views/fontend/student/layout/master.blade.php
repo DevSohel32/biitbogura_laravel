@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title', 'BIIT Admin Dashboard')</title>
-
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      BIIT Student Dashboard - Bangladesh Institute of Information Technology
+      Bogura
+    </title>
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Remix Icon -->
+    <link href="{{ asset('dist-fontend/font/remixicon.css') }}" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+  </head>
 
 
 <body class="flex h-screen bg-gray-50">
@@ -31,6 +37,6 @@
     </main>
 </body>
 <!-- main script -->
-<script src="script/main.js"></script>
+<script src="{{ asset('dist-fontend/js/main.js') }}"></script>
 
 </html>
