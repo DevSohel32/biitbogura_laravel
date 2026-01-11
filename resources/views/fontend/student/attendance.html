@@ -1,0 +1,755 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <link rel="icon" type="image/svg+xml" href="/vite.svg">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>BIIT Student Dashboard - Bangladesh Institute of Information Technology Bogura</title>
+      <!-- Google Fonts -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+      <link
+         href="css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap"
+         rel="stylesheet">
+      <!-- Remix Icon -->
+      <link href="npm/remixicon%404.0.0/fonts/remixicon.css" rel="stylesheet">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <!-- DaisyUI CDN -->
+      <script src="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.js"></script>
+      <script>
+         tailwind.config = {
+           theme: {
+             extend: {
+               colors: {
+                 brand: "#4f46e5",
+                 accent: "#f43f5e",
+               },
+               spacing: {
+                 13: "3.25rem",
+               },
+             },
+           },
+           plugins: [],
+         }
+      </script>
+   </head>
+   <body class="flex h-screen bg-gray-50">
+
+      <header id="sidebar" class="fixed left-0 top-0 h-screen bg-white transition-all duration-300 z-40 w-[280px]"
+         style="border-right: 1px solid rgba(0, 0, 0, 0.08); box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+         <div class="h-20 flex items-center justify-between px-6 border-b border-gray-100">
+            <div id="logo" class="flex items-center gap-3">
+               <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+                  <span class="text-white font-bold text-lg" style="font-family: Poppins, sans-serif;">B</span>
+               </div>
+               <div>
+                  <h2 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">BIIT Student
+                     Panel
+                  </h2>
+                  <span class="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Instructor
+                  Module</span>
+               </div>
+            </div>
+            <button id="menu-btn"
+               class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+               class="ri-menu-fold-line text-gray-600"></i></button>
+         </div>
+         <!-- ============= Nav Section ================ -->
+         <nav class="py-6 px-3">
+            <ul class="menu space-y-1">
+               <li>
+                  <a href="dashboard.html"
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-dashboard-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Dashboard</span></a
+                     >
+               </li>
+               <li>
+                  <a href="profile.html"
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-user-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Profile</span></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-book-open-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Courses</span
+                     ><span
+                     class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap"
+                     >6</span
+                     ></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative bg-[#1A56DB]/10 border-l-4 border-[#1A56DB] text-[#1A56DB] font-semibold focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-calendar-check-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Attendance</span></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-file-list-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Results</span></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-file-text-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Assignments</span
+                     ><span
+                     class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap"
+                     >3</span
+                     ></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-notification-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Notices</span
+                     ><span
+                     class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap"
+                     >12</span
+                     ></a
+                     >
+               </li>
+               <li>
+                  <a
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-book-2-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Library</span></a
+                     >
+               </li>
+               <li>
+                  <a href="fees.html"
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-money-dollar-circle-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap">Fees</span></a
+                     >
+               </li>
+               <li>
+                  <a href="messages.html"
+                     class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"
+                     ><i class="ri-question-line text-xl"></i
+                     ><span class="flex-1 whitespace-nowrap"
+                     >Help &amp; Support</span
+                     ></a
+                     >
+               </li>
+            </ul>
+         </nav>
+         <!-- ============= Nav Section end ================ -->
+      </header>
+      <main id="main-content" class="flex-1 flex flex-col transition-all duration-300 ml-[280px]">
+         <div class="flex-1 overflow-y-auto">
+         <div class="space-y-8">
+              <header class="bg-white border-b border-gray-200 sticky top-0 z-40"
+                  style="box-shadow: rgba(0, 0, 0, 0.04) 0px 2px 10px;">
+                  <div class="mb-6 px-8 py-4">
+                  <div
+                     class="flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+                     >
+                     <div>
+                        <h1 class="text-3xl font-bold text-[#0F172A]">
+                           Attendance Report
+                        </h1>
+                        <p class="text-gray-600 mt-1">
+                           Detailed view of your attendance records
+                        </p>
+                     </div>
+                     <button
+                        class="btn bg-[#1A56DB] hover:bg-[#1A56DB]/90 text-white border-none whitespace-nowrap cursor-pointer"
+                        >
+                     <i
+                        class="ri-printer-line w-5 h-5 flex items-center justify-center"
+                        ></i
+                        >Print Report
+                     </button>
+                  </div>
+               </div>
+               </header>
+            <main class="flex-1 px-4 md:px-6 py-6">
+                <!-- ============= Select Month Section ================ -->
+               <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2"
+                           >Select Month</label
+                           >
+                        <select
+                           class="select select-bordered w-full pr-8 cursor-pointer"
+                           >
+                           <option value="January 2025">January 2025</option>
+                           <option value="February 2025">February 2025</option>
+                           <option value="March 2025">March 2025</option>
+                           <option value="April 2025">April 2025</option>
+                           <option value="May 2025">May 2025</option>
+                           <option value="June 2025">June 2025</option>
+                           <option value="July 2025">July 2025</option>
+                           <option value="August 2025">August 2025</option>
+                           <option value="September 2025">September 2025</option>
+                           <option value="October 2025">October 2025</option>
+                           <option value="November 2025">November 2025</option>
+                           <option value="December 2025">December 2025</option>
+                        </select>
+                     </div>
+                     <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2"
+                           >Filter by Subject</label
+                           >
+                        <select
+                           class="select select-bordered w-full pr-8 cursor-pointer"
+                           >
+                           <option value="All Subjects">All Subjects</option>
+                           <option value="Data Structures">Data Structures</option>
+                           <option value="Database Management">
+                              Database Management
+                           </option>
+                           <option value="Web Development">Web Development</option>
+                           <option value="Computer Networks">Computer Networks</option>
+                           <option value="Software Engineering">
+                              Software Engineering
+                           </option>
+                           <option value="Operating Systems">Operating Systems</option>
+                        </select>
+                     </div>
+                  </div>
+               </div>
+               <!-- ============= Select Month Section end ================ -->
+               <!-- ============= Overall view Section ================ -->
+               <div
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-6"
+                  >
+                  <!-- =========== Total Classes card ============== -->
+                  <div class="bg-white rounded-xl shadow-md p-6">
+                     <div class="flex items-center justify-between">
+                        <div>
+                           <p class="text-sm text-gray-600 mb-1">Total Classes</p>
+                           <p class="text-3xl font-bold text-[#0F172A]">249</p>
+                        </div>
+                        <div
+                           class="w-12 h-12 flex items-center justify-center bg-[#1A56DB]/10 rounded-lg"
+                           >
+                           <i
+                              class="ri-book-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                              ></i>
+                        </div>
+                     </div>
+                  </div>
+<!-- =========== Present Classes card ============== -->
+                  <div class="bg-white rounded-xl shadow-md p-6">
+                     <div class="flex items-center justify-between">
+                        <div>
+                           <p class="text-sm text-gray-600 mb-1">Present</p>
+                           <p class="text-3xl font-bold text-[#10B981]">233</p>
+                        </div>
+                        <div
+                           class="w-12 h-12 flex items-center justify-center bg-[#10B981]/10 rounded-lg"
+                           >
+                           <i
+                              class="ri-checkbox-circle-line text-[#10B981] text-xl w-6 h-6 flex items-center justify-center"
+                              ></i>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- =========== Absent Classes card ============== -->
+                  <div class="bg-white rounded-xl shadow-md p-6">
+                     <div class="flex items-center justify-between">
+                        <div>
+                           <p class="text-sm text-gray-600 mb-1">Absent</p>
+                           <p class="text-3xl font-bold text-red-600">10</p>
+                        </div>
+                        <div
+                           class="w-12 h-12 flex items-center justify-center bg-red-50 rounded-lg"
+                           >
+                           <i
+                              class="ri-close-circle-line text-red-600 text-xl w-6 h-6 flex items-center justify-center"
+                              ></i>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- =========== Late Classes card ============== -->
+                  <div class="bg-white rounded-xl shadow-md p-6">
+                     <div class="flex items-center justify-between">
+                        <div>
+                           <p class="text-sm text-gray-600 mb-1">Late</p>
+                           <p class="text-3xl font-bold text-yellow-600">6</p>
+                        </div>
+                        <div
+                           class="w-12 h-12 flex items-center justify-center bg-yellow-50 rounded-lg"
+                           >
+                           <i
+                              class="ri-time-line text-yellow-600 text-xl w-6 h-6 flex items-center justify-center"
+                              ></i>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- =========== Overall Attendance card ============== -->
+                  <div
+                     class="bg-gradient-to-br from-[#1A56DB] to-[#0EA5E9] rounded-xl shadow-md p-6 text-white"
+                     >
+                     <div class="flex items-center justify-between">
+                        <div>
+                           <p class="text-sm text-white/80 mb-1">Overall</p>
+                           <p class="text-3xl font-bold">93.6%</p>
+                        </div>
+                        <div
+                           class="w-12 h-12 flex items-center justify-center bg-white/20 rounded-lg"
+                           >
+                           <i
+                              class="ri-bar-chart-line text-white text-xl w-6 h-6 flex items-center justify-center"
+                              ></i>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <!-- ============= Overall view Section ================ -->
+
+               <!-- ============= Subject-wise Attendance Table Section ================ -->
+               <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                  <h2 class="text-xl font-bold text-[#0F172A] mb-6">
+                     Subject-wise Attendance
+                  </h2>
+                  <div class="overflow-x-auto">
+                     <table class="table w-full">
+                        <thead>
+                           <tr class="border-b border-gray-200">
+                              <th class="text-left font-semibold text-gray-700">
+                                 Subject
+                              </th>
+                              <th class="text-left font-semibold text-gray-700">
+                                 Teacher
+                              </th>
+                              <th class="text-center font-semibold text-gray-700">
+                                 Total
+                              </th>
+                              <th class="text-center font-semibold text-gray-700">
+                                 Present
+                              </th>
+                              <th class="text-center font-semibold text-gray-700">
+                                 Absent
+                              </th>
+                              <th class="text-center font-semibold text-gray-700">
+                                 Late
+                              </th>
+                              <th class="text-center font-semibold text-gray-700">
+                                 Percentage
+                              </th>
+                              <th class="text-left font-semibold text-gray-700">
+                                 Last Class
+                              </th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Data Structures
+                              </td>
+                              <td class="text-gray-600 text-sm">Dr. Rahman Khan</td>
+                              <td class="text-center text-gray-700">45</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >42</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >2</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >93.3%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-28</td>
+                           </tr>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Database Management
+                              </td>
+                              <td class="text-gray-600 text-sm">Prof. Ayesha Begum</td>
+                              <td class="text-center text-gray-700">42</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >40</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >95.2%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-27</td>
+                           </tr>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Web Development
+                              </td>
+                              <td class="text-gray-600 text-sm">Mr. Kamal Hossain</td>
+                              <td class="text-center text-gray-700">48</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >44</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >3</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >91.7%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-28</td>
+                           </tr>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Computer Networks
+                              </td>
+                              <td class="text-gray-600 text-sm">Dr. Fatima Ahmed</td>
+                              <td class="text-center text-gray-700">40</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >38</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >95%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-26</td>
+                           </tr>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Software Engineering
+                              </td>
+                              <td class="text-gray-600 text-sm">Prof. Rahim Uddin</td>
+                              <td class="text-center text-gray-700">38</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >35</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >2</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >92.1%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-27</td>
+                           </tr>
+                           <tr class="border-b border-gray-100 hover:bg-gray-50">
+                              <td class="font-medium text-[#0F172A]">
+                                 Operating Systems
+                              </td>
+                              <td class="text-gray-600 text-sm">Mr. Shakib Hassan</td>
+                              <td class="text-center text-gray-700">36</td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-[#10B981]/10 text-[#10B981] rounded-full text-sm font-medium"
+                                    >34</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span
+                                    class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium"
+                                    >1</span
+                                    >
+                              </td>
+                              <td class="text-center">
+                                 <span class="text-lg font-bold text-[#10B981]"
+                                    >94.4%</span
+                                    >
+                              </td>
+                              <td class="text-gray-600 text-sm">2025-11-25</td>
+                           </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+               <!-- ============= Subject-wise Attendance Table Section end ================ -->
+               <!-- ============= Recent Attendance Log Section ================ -->
+               <div class="bg-white rounded-xl shadow-md p-6">
+                  <h2 class="text-xl font-bold text-[#0F172A] mb-6">
+                     Recent Attendance Log
+                  </h2>
+                  <div class="space-y-3">
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Data Structures
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-28 • 09:00 AM • Room 301
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Web Development
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-28 • 11:00 AM • Lab 2
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Database Management
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-27 • 10:00 AM • Room 205
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Software Engineering
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-27 • 02:00 PM • Room 401
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-yellow-50 text-yellow-600 border-yellow-200"
+                           >Late</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Computer Networks
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-26 • 09:00 AM • Room 302
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Operating Systems
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-25 • 01:00 PM • Lab 1
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Data Structures
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-24 • 09:00 AM • Room 301
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-red-50 text-red-600 border-red-200"
+                           >Absent</span
+                           >
+                     </div>
+                     <div
+                        class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        >
+                        <div class="flex items-center gap-4">
+                           <div
+                              class="w-12 h-12 flex items-center justify-center bg-white rounded-lg shadow-sm"
+                              >
+                              <i
+                                 class="ri-calendar-line text-[#1A56DB] text-xl w-6 h-6 flex items-center justify-center"
+                                 ></i>
+                           </div>
+                           <div>
+                              <p class="font-semibold text-[#0F172A]">
+                                 Web Development
+                              </p>
+                              <p class="text-sm text-gray-600">
+                                 2025-11-24 • 11:00 AM • Lab 2
+                              </p>
+                           </div>
+                        </div>
+                        <span
+                           class="px-4 py-2 rounded-full text-sm font-medium border bg-[#10B981]/10 text-[#10B981] border-[#10B981]/20"
+                           >Present</span
+                           >
+                     </div>
+                  </div>
+               </div>
+               <!-- ============= Recent Attendance Log Section end ================ -->
+            </main>
+         </div>
+      </main>
+   </body>
+   <!-- main script -->
+   <script src="script/main.js"></script>
+</html>

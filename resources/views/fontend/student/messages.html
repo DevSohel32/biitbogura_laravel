@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <link rel="icon" type="image/svg+xml" href="/vite.svg">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>BIIT Student Dashboard - Bangladesh Institute of Information Technology Bogura</title>
+      <!-- Google Fonts -->
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+      <link
+         href="css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap"
+         rel="stylesheet">
+      <!-- Remix Icon -->
+      <link href="npm/remixicon%404.0.0/fonts/remixicon.css" rel="stylesheet">
+      <script src="https://cdn.tailwindcss.com"></script>
+      <!-- DaisyUI CDN -->
+      <script src="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.js"></script>
+      <script>
+         tailwind.config = {
+           theme: {
+             extend: {
+               colors: {
+                 brand: "#4f46e5",
+                 accent: "#f43f5e",
+               },
+               spacing: {
+                 13: "3.25rem",
+               },
+             },
+           },
+           plugins: [],
+         }
+      </script>
+   </head>
+<body class="flex h-screen bg-gray-50">
+  <header id="sidebar" class="fixed left-0 top-0 h-screen bg-white transition-all duration-300 z-40 w-[280px]"
+    style="border-right: 1px solid rgba(0, 0, 0, 0.08); box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+    <div class="h-20 flex items-center justify-between px-6 border-b border-gray-100">
+      <div id="logo" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold text-lg" style="font-family: Poppins, sans-serif;">B</span>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">BIIT Student
+            Panel</h2><span class="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Instructor
+            Module</span>
+        </div>
+      </div><button id="menu-btn"
+        class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+          class="ri-menu-fold-line text-gray-600"></i></button>
+    </div>
+    <nav class="py-6 px-3">
+           <ul class="menu space-y-1">
+               <li><a href="dashboard.html"
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-dashboard-line text-xl"></i><span class="flex-1 whitespace-nowrap">Dashboard</span></a>
+               </li>
+               <li><a href="profile.html"
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-user-line text-xl"></i><span class="flex-1 whitespace-nowrap">Profile</span></a></li>
+               <li><a
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-book-open-line text-xl"></i><span class="flex-1 whitespace-nowrap">Courses</span><span
+                  class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">6</span></a></li>
+               <li><a href="attendance.html"
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-calendar-check-line text-xl"></i><span
+                  class="flex-1 whitespace-nowrap">Attendance</span></a></li>
+               <li><a
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-file-list-line text-xl"></i><span class="flex-1 whitespace-nowrap">Results</span></a>
+               </li>
+               <li><a
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-file-text-line text-xl"></i><span class="flex-1 whitespace-nowrap">Assignments</span><span
+                  class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">3</span></a></li>
+               <li><a
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-notification-line text-xl"></i><span class="flex-1 whitespace-nowrap">Notices</span><span
+                  class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">12</span></a></li>
+               <li><a
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-book-2-line text-xl"></i><span class="flex-1 whitespace-nowrap">Library</span></a></li>
+               <li><a href="fees.html"
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-money-dollar-circle-line text-xl"></i><span class="flex-1 whitespace-nowrap">Fees</span></a>
+               </li>
+               <li><a href="messages.html"
+                  class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative bg-[#1A56DB]/10 border-l-4 border-[#1A56DB] text-[#1A56DB] font-semibold focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+                  class="ri-question-line text-xl"></i><span class="flex-1 whitespace-nowrap">Help &amp;
+                  Support</span></a>
+               </li>
+            </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="flex-1 flex flex-col transition-all duration-300 ml-[280px]">
+    <div class="space-y-8">
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40"
+      style="box-shadow: rgba(0, 0, 0, 0.04) 0px 2px 10px;">
+      <div class="px-8 py-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">Dashboard
+            </h1>
+            <p class="text-sm text-gray-500" style="font-family: Inter, sans-serif;">Overview of your teaching
+              activities</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div
+              class="hidden md:flex items-center gap-3 bg-gray-50 rounded-full px-4 py-2.5 w-80 border border-gray-200">
+              <i class="ri-search-line text-gray-400 text-lg"></i><input placeholder="Search anything…"
+                class="flex-1 bg-transparent outline-none text-sm text-gray-700" type="text"
+                style="font-family: Inter, sans-serif;">
+            </div>
+            <div class="relative"><button
+                class="w-10 h-10 flex items-center justify-center bg-gray-50 hover:bg-gray-100 rounded-full transition-colors cursor-pointer relative"><i
+                  class="ri-notification-3-line text-gray-700 text-xl"></i><span
+                  class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span></button></div>
+            <a href="messages.html"
+              class="w-10 h-10 flex items-center justify-center bg-gray-50 hover:bg-gray-100 rounded-full transition-colors cursor-pointer relative"><i
+                class="ri-message-3-line text-gray-700 text-xl"></i><span
+                class="absolute top-1 right-1 w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">3</span></a>
+
+            <div class="relative"><button
+                class="flex items-center gap-3 hover:bg-gray-50 rounded-full pr-4 transition-colors cursor-pointer"><img
+                  alt="Teacher Profile" class="w-10 h-10 rounded-full object-cover border-2 border-blue-100"
+                  src="assets/img_res/0e32bc04e1ba8c39689ee1a0afb89c36.jpg">
+                <div class="hidden lg:block text-left">
+                  <p class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">Dr. Kamal
+                    Hossain</p>
+                  <p class="text-xs text-gray-500" style="font-family: Roboto, sans-serif;">Instructor</p>
+                </div><i class="ri-arrow-down-s-line text-gray-500"></i>
+              </button></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 overflow-hidden flex">
+      <div class="w-[380px] bg-white border-r border-gray-200 flex flex-col"
+        style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+        <div class="p-6 border-b border-gray-100">
+          <h2 class="text-2xl font-semibold text-gray-900 mb-1" style="font-family: Poppins, sans-serif;">Messages
+          </h2>
+          <p class="text-sm text-gray-500" style="font-family: Inter, sans-serif;">Communicate with your students
+          </p>
+        </div>
+        <div class="px-6 py-4 border-b border-gray-100">
+          <div class="relative"><i
+              class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i><input
+              placeholder="Search students..."
+              class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+              type="text" value="" style="font-family: Inter, sans-serif;"></div>
+        </div>
+        <div class="px-6 py-3 border-b border-gray-100">
+          <div class="flex items-center gap-2"><button
+              class="px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap bg-blue-100 text-blue-700">All
+              Messages</button><button
+              class="px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap bg-gray-100 text-gray-600 hover:bg-gray-200">Unread
+              (3)</button><button
+              class="px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer whitespace-nowrap bg-gray-100 text-gray-600 hover:bg-gray-200">Online</button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto">
+          <div
+            class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 bg-blue-50 border-l-4 border-l-blue-600">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Fatema Akter" class="w-12 h-12 rounded-full object-cover"
+                  src="assets/img_res/0b8498264ab0de952c5d7d1fb73f54c5.jpg">
+                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full">
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Fatema Akter</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">15 min ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2105 • Algorithm
+                  Design &amp; Analysis</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">Sir, when is the
+                    assignment deadline?</p><span
+                    class="flex-shrink-0 ml-2 w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Sabbir Ahmed" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20male%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20serious%20expression&width=100&height=100&seq=msg3&orientation=squarish">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Sabbir Ahmed</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">1 hour
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2112 • Machine
+                  Learning Fundamentals</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">I have submitted
+                    the project report</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Nusrat Jahan" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20female%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20gentle%20smile%20hijab&width=100&height=100&seq=msg4&orientation=squarish">
+                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full">
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Nusrat Jahan</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">2 hours
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2108 • Database
+                  Management Systems</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">Can you please
+                    explain the normalization concept again?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Tanvir Hossain" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20male%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20friendly%20smile&width=100&height=100&seq=msg5&orientation=squarish">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Tanvir Hossain</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">3 hours
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2115 • Web
+                  Technologies</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">Sir, the lab
+                    session was very helpful</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Sadia Rahman" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20female%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20confident%20expression&width=100&height=100&seq=msg6&orientation=squarish">
+                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full">
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Sadia Rahman</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">5 hours
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2120 • Software
+                  Engineering</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">I need help with
+                    the UML diagrams</p><span
+                    class="flex-shrink-0 ml-2 w-5 h-5 bg-blue-600 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Mehedi Hasan" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20male%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20calm%20expression&width=100&height=100&seq=msg7&orientation=squarish">
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Mehedi Hasan</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">1 day
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2103 • Data
+                  Structures &amp; Algorithms</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">Thank you for
+                    extending the deadline</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-4 border-b border-gray-100 cursor-pointer transition-all hover:bg-blue-50 ">
+            <div class="flex items-start gap-3">
+              <div class="relative flex-shrink-0"><img alt="Ayesha Siddika" class="w-12 h-12 rounded-full object-cover"
+                  src="https://readdy.ai/api/search-image?query=professional%20bangladeshi%20female%20student%20portrait%20photo%20clean%20simple%20white%20background%20academic%20formal%20attire%20polite%20smile%20hijab&width=100&height=100&seq=msg8&orientation=squarish">
+                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full">
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between mb-1">
+                  <h3 class="text-sm font-semibold text-gray-900 truncate" style="font-family: Poppins, sans-serif;">
+                    Ayesha Siddika</h3><span class="text-xs text-gray-500 flex-shrink-0 ml-2"
+                    style="font-family: Inter, sans-serif;">1 day
+                    ago</span>
+                </div>
+                <p class="text-xs text-blue-600 mb-1" style="font-family: Inter, sans-serif;">CSE-2118 • Algorithm
+                  Design &amp; Analysis</p>
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-gray-600 truncate" style="font-family: Inter, sans-serif;">Sir, can I meet
+                    you during office hours?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 flex flex-col bg-white">
+        <div class="px-6 py-4 border-b border-gray-200 bg-white" style="box-shadow: rgba(0, 0, 0, 0.04) 0px 2px 10px;">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="relative"><img alt="Md. Rakibul Islam" class="w-12 h-12 rounded-full object-cover"
+                  src="assets/img_res/d3309da296bc814b0a5d366c6d3f53fe.jpg">
+                <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full">
+                </div>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">Md. Rakibul
+                  Islam</h3>
+                <div class="flex items-center gap-2 text-sm text-gray-500" style="font-family: Inter, sans-serif;">
+                  <span>CSE-2101</span><span>•</span><span>Data Structures &amp; Algorithms</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2"><button
+                class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+                  class="ri-phone-line text-xl text-gray-600"></i></button><button
+                class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+                  class="ri-vidicon-line text-xl text-gray-600"></i></button><button
+                class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+                  class="ri-more-2-fill text-xl text-gray-600"></i></button></div>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto px-6 py-6 bg-gray-50">
+          <div class="max-w-4xl mx-auto space-y-4">
+            <div class="flex justify-start">
+              <div class="max-w-[70%] order-1">
+                <div class="px-4 py-3 rounded-2xl bg-white text-gray-900 rounded-bl-sm"
+                  style="font-family: Inter, sans-serif; box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 8px;">
+                  <p class="text-sm leading-relaxed">Good morning sir! I have a question about the assignment.</p>
+                </div>
+                <div class="flex items-center gap-2 mt-1 px-2 justify-start"><span class="text-xs text-gray-500"
+                    style="font-family: Inter, sans-serif;">9:30 AM</span></div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <div class="max-w-[70%] order-2">
+                <div class="px-4 py-3 rounded-2xl bg-blue-600 text-white rounded-br-sm"
+                  style="font-family: Inter, sans-serif; box-shadow: none;">
+                  <p class="text-sm leading-relaxed">Good morning! Sure, what would you like to know?</p>
+                </div>
+                <div class="flex items-center gap-2 mt-1 px-2 justify-end"><span class="text-xs text-gray-500"
+                    style="font-family: Inter, sans-serif;">9:32 AM</span><i
+                    class="ri-check-double-line text-sm text-blue-600"></i></div>
+              </div>
+            </div>
+            <div class="flex justify-start">
+              <div class="max-w-[70%] order-1">
+                <div class="px-4 py-3 rounded-2xl bg-white text-gray-900 rounded-bl-sm"
+                  style="font-family: Inter, sans-serif; box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 8px;">
+                  <p class="text-sm leading-relaxed">In question 3, should we implement the algorithm using recursion or
+                    iteration?</p>
+                </div>
+                <div class="flex items-center gap-2 mt-1 px-2 justify-start"><span class="text-xs text-gray-500"
+                    style="font-family: Inter, sans-serif;">9:33 AM</span></div>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <div class="max-w-[70%] order-2">
+                <div class="px-4 py-3 rounded-2xl bg-blue-600 text-white rounded-br-sm"
+                  style="font-family: Inter, sans-serif; box-shadow: none;">
+                  <p class="text-sm leading-relaxed">You can use either approach, but I recommend recursion for this
+                    particular problem as it makes the solution more elegant and easier to understand.</p>
+                </div>
+                <div class="flex items-center gap-2 mt-1 px-2 justify-end"><span class="text-xs text-gray-500"
+                    style="font-family: Inter, sans-serif;">9:35 AM</span><i
+                    class="ri-check-double-line text-sm text-blue-600"></i></div>
+              </div>
+            </div>
+            <div class="flex justify-start">
+              <div class="max-w-[70%] order-1">
+                <div class="px-4 py-3 rounded-2xl bg-white text-gray-900 rounded-bl-sm"
+                  style="font-family: Inter, sans-serif; box-shadow: rgba(0, 0, 0, 0.06) 0px 2px 8px;">
+                  <p class="text-sm leading-relaxed">Thank you sir for the clarification on binary trees</p>
+                </div>
+                <div class="flex items-center gap-2 mt-1 px-2 justify-start"><span class="text-xs text-gray-500"
+                    style="font-family: Inter, sans-serif;">2 min ago</span></div>
+              </div>
+            </div>
+            <div></div>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-white border-t border-gray-200" style="box-shadow: rgba(0, 0, 0, 0.04) 0px -2px 10px;">
+          <div class="max-w-4xl mx-auto">
+            <div class="flex items-end gap-3">
+              <div class="relative"><button
+                  class="w-10 h-10 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+                    class="ri-attachment-2 text-xl text-gray-600"></i></button><input class="hidden" type="file"></div>
+              <div class="flex-1 relative"><textarea placeholder="Type your message..." rows="1"
+                  class="w-full px-4 py-3 pr-12 bg-gray-50 border border-gray-200 rounded-xl text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all"
+                  style="font-family: Inter, sans-serif; max-height: 120px; min-height: 48px;"></textarea><button
+                  class="absolute right-3 bottom-3 w-8 h-8 flex items-center justify-center hover:bg-gray-200 rounded-lg transition-colors cursor-pointer"><i
+                    class="ri-emotion-line text-xl text-gray-600"></i></button></div><button disabled=""
+                class="w-12 h-12 flex items-center justify-center rounded-xl transition-all cursor-pointer whitespace-nowrap bg-gray-200 text-gray-400 cursor-not-allowed"><i
+                  class="ri-send-plane-fill text-xl"></i></button>
+            </div>
+            <p class="text-xs text-gray-500 mt-2 text-center" style="font-family: Inter, sans-serif;">Press Enter to
+              send, Shift + Enter for new line</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    </div>
+  </main>
+</body>
+
+<!-- main script -->
+<script src="script/main.js"></script>
+
+</html>

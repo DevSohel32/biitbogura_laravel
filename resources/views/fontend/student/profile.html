@@ -1,0 +1,389 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/vite.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIIT Student Dashboard - Bangladesh Institute of Information Technology Bogura</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link
+    href="css2-1?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Roboto:wght@400;500;600&amp;display=swap"
+    rel="stylesheet">
+
+  <!-- Remix Icon -->
+  <link href="npm/remixicon%404.0.0/fonts/remixicon-1.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- DaisyUI CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: "#4f46e5",
+            accent: "#f43f5e",
+          },
+          spacing: {
+            13: "3.25rem",
+          },
+        },
+      },
+      plugins: [],
+    };
+  </script>
+</head>
+
+
+<body class="flex h-screen bg-gray-50">
+  <header id="sidebar" class="fixed left-0 top-0 h-screen bg-white transition-all duration-300 z-40 w-[280px]"
+    style="border-right: 1px solid rgba(0, 0, 0, 0.08); box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+    <div class="h-20 flex items-center justify-between px-6 border-b border-gray-100">
+      <div id="logo" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold text-lg" style="font-family: Poppins, sans-serif;">B</span>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">BIIT Student
+            Panel</h2><span class="text-xs text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">Instructor
+            Module</span>
+        </div>
+      </div><button id="menu-btn"
+        class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"><i
+          class="ri-menu-fold-line text-gray-600"></i></button>
+    </div>
+    <nav class="py-6 px-3">
+      <ul class="menu space-y-1">
+        <li><a href="dashboard.html" class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30
+                 "><i class="ri-dashboard-line text-xl"></i><span class="flex-1 whitespace-nowrap">Dashboard</span></a>
+        </li>
+        <li><a href="profile.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative bg-[#1A56DB]/10 border-l-4 border-[#1A56DB] text-[#1A56DB] font-semibold focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-user-line text-xl"></i><span class="flex-1 whitespace-nowrap">Profile</span></a></li>
+        <li><a
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-book-open-line text-xl"></i><span class="flex-1 whitespace-nowrap">Courses</span><span
+              class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">6</span></a></li>
+        <li><a href="attendance.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-calendar-check-line text-xl"></i><span class="flex-1 whitespace-nowrap">Attendance</span></a>
+        </li>
+        <li><a
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-file-list-line text-xl"></i><span class="flex-1 whitespace-nowrap">Results</span></a>
+        </li>
+        <li><a
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-file-text-line text-xl"></i><span class="flex-1 whitespace-nowrap">Assignments</span><span
+              class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">3</span></a></li>
+        <li><a
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-notification-line text-xl"></i><span class="flex-1 whitespace-nowrap">Notices</span><span
+              class="badge badge-sm bg-[#0EA5E9] text-white border-none whitespace-nowrap">12</span></a></li>
+        <li><a
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-book-2-line text-xl"></i><span class="flex-1 whitespace-nowrap">Library</span></a></li>
+        <li><a href="fees.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-money-dollar-circle-line text-xl"></i><span class="flex-1 whitespace-nowrap">Fees</span></a>
+        </li>
+        <li><a href="messages.html"
+            class="flex items-center gap-3 px-3 py-3 rounded-lg transition-all cursor-pointer group relative text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#1A56DB]/30"><i
+              class="ri-question-line text-xl"></i><span class="flex-1 whitespace-nowrap">Help &amp;
+              Support</span></a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="flex-1 flex flex-col transition-all duration-300 ml-[280px]">
+    <div class="flex-1 overflow-y-auto">
+      <div class="space-y-8">
+      <div class="bg-white border-b border-gray-200 sticky top-0 z-40" style="box-shadow: rgba(0, 0, 0, 0.04) 0px 2px 10px;">
+        <div class="px-8 py-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-3xl font-semibold text-gray-900 mb-2" style="font-family: Poppins, sans-serif;">
+                Teacher Profile</h1>
+              <p class="text-sm text-gray-600" style="font-family: Inter, sans-serif;">View and manage your profile
+                information</p>
+            </div><button
+              class="px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2"><i
+                class="ri-edit-line"></i>Edit Profile</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 p-8 gap-6">
+        <div class="col-span-1 space-y-6">
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <div class="text-center">
+              <div class="relative inline-block mb-4"><img alt="Dr. Mohammad Rahman"
+                  class="w-32 h-32 rounded-full object-cover mx-auto ring-4 ring-blue-100"
+                  src="assets/img_res/0b8498264ab0de952c5d7d1fb73f54c5.jpg">
+              </div>
+              <h2 class="text-xl font-semibold text-gray-900 mb-1" style="font-family: Poppins, sans-serif;">Dr.
+                Mohammad Rahman</h2>
+              <p class="text-sm text-blue-600 font-medium mb-1" style="font-family: Inter, sans-serif;">Associate
+                Professor</p>
+              <p class="text-sm text-gray-600 mb-4" style="font-family: Inter, sans-serif;">Computer Science &amp;
+                Engineering</p>
+              <div class="pt-4 border-t border-gray-200">
+                <div class="flex items-center justify-center gap-2 text-sm text-gray-600 mb-2"
+                  style="font-family: Inter, sans-serif;"><i class="ri-id-card-line"></i>BIIT-CSE-2015-042</div>
+                <div class="flex items-center justify-center gap-2 text-sm text-gray-600"
+                  style="font-family: Inter, sans-serif;"><i class="ri-calendar-line"></i>Joined Aug 2015</div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">Quick
+              Stats</h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center"><i
+                      class="ri-book-line text-blue-600"></i></div><span class="text-sm text-gray-600"
+                    style="font-family: Inter, sans-serif;">Current Courses</span>
+                </div><span class="text-lg font-semibold text-gray-900"
+                  style="font-family: Poppins, sans-serif;">4</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center"><i
+                      class="ri-group-line text-green-600"></i></div><span class="text-sm text-gray-600"
+                    style="font-family: Inter, sans-serif;">Total Students</span>
+                </div><span class="text-lg font-semibold text-gray-900"
+                  style="font-family: Poppins, sans-serif;">177</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center"><i
+                      class="ri-file-text-line text-purple-600"></i></div><span class="text-sm text-gray-600"
+                    style="font-family: Inter, sans-serif;">Publications</span>
+                </div><span class="text-lg font-semibold text-gray-900"
+                  style="font-family: Poppins, sans-serif;">12</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="w-10 h-10 bg-orange-50 rounded-lg flex items-center justify-center"><i
+                      class="ri-flask-line text-orange-600"></i></div><span class="text-sm text-gray-600"
+                    style="font-family: Inter, sans-serif;">Research Projects</span>
+                </div><span class="text-lg font-semibold text-gray-900"
+                  style="font-family: Poppins, sans-serif;">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-2 space-y-6">
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">
+              Personal Information</h3>
+            <div class="grid grid-cols-2 gap-6">
+              <div><label class="block text-xs text-gray-600 mb-2" style="font-family: Inter, sans-serif;">Email
+                  Address</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-mail-line text-gray-400"></i>mohammad.rahman@biit.edu.bd
+                </p>
+              </div>
+              <div><label class="block text-xs text-gray-600 mb-2" style="font-family: Inter, sans-serif;">Phone
+                  Number</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-phone-line text-gray-400"></i>+880 1712-345678
+                </p>
+              </div>
+              <div><label class="block text-xs text-gray-600 mb-2" style="font-family: Inter, sans-serif;">Date of
+                  Birth</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-cake-line text-gray-400"></i>March 15, 1985
+                </p>
+              </div>
+              <div><label class="block text-xs text-gray-600 mb-2" style="font-family: Inter, sans-serif;">Blood
+                  Group</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-drop-line text-gray-400"></i>B+
+                </p>
+              </div>
+              <div><label class="block text-xs text-gray-600 mb-2"
+                  style="font-family: Inter, sans-serif;">Gender</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-user-line text-gray-400"></i>Male
+                </p>
+              </div>
+              <div><label class="block text-xs text-gray-600 mb-2"
+                  style="font-family: Inter, sans-serif;">Nationality</label>
+                <p class="text-sm text-gray-900 flex items-center gap-2" style="font-family: Inter, sans-serif;">
+                  <i class="ri-flag-line text-gray-400"></i>Bangladeshi
+                </p>
+              </div>
+              <div class="col-span-2"><label class="block text-xs text-gray-600 mb-2"
+                  style="font-family: Inter, sans-serif;">Address</label>
+                <p class="text-sm text-gray-900 flex items-start gap-2" style="font-family: Inter, sans-serif;"><i
+                    class="ri-map-pin-line text-gray-400 mt-0.5"></i>House 42, Road 7, Sector 3, Uttara,
+                  Dhaka-1230</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">
+              Educational Qualifications</h3>
+            <div class="space-y-4">
+              <div class="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-graduation-cap-line text-blue-600 text-xl"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900 mb-1" style="font-family: Poppins, sans-serif;">
+                    Ph.D. in Computer Science</h4>
+                  <p class="text-sm text-gray-600 mb-1" style="font-family: Inter, sans-serif;">University of
+                    Dhaka</p>
+                  <div class="flex items-center gap-4 text-xs text-gray-500" style="font-family: Inter, sans-serif;">
+                    <span class="flex items-center gap-1"><i class="ri-calendar-line"></i>2014</span><span
+                      class="flex items-center gap-1"><i class="ri-book-line"></i>Machine Learning &amp; Data
+                      Mining</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-graduation-cap-line text-blue-600 text-xl"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900 mb-1" style="font-family: Poppins, sans-serif;">
+                    M.Sc. in Computer Science</h4>
+                  <p class="text-sm text-gray-600 mb-1" style="font-family: Inter, sans-serif;">Bangladesh
+                    University of Engineering and Technology</p>
+                  <div class="flex items-center gap-4 text-xs text-gray-500" style="font-family: Inter, sans-serif;">
+                    <span class="flex items-center gap-1"><i class="ri-calendar-line"></i>2010</span><span
+                      class="flex items-center gap-1"><i class="ri-book-line"></i>Software Engineering</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex gap-4 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-graduation-cap-line text-blue-600 text-xl"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900 mb-1" style="font-family: Poppins, sans-serif;">
+                    B.Sc. in Computer Science</h4>
+                  <p class="text-sm text-gray-600 mb-1" style="font-family: Inter, sans-serif;">Rajshahi
+                    University</p>
+                  <div class="flex items-center gap-4 text-xs text-gray-500" style="font-family: Inter, sans-serif;">
+                    <span class="flex items-center gap-1"><i class="ri-calendar-line"></i>2008</span><span
+                      class="flex items-center gap-1"><i class="ri-book-line"></i>Computer Science</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">Current
+              Teaching Assignments</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">Data
+                    Structures &amp; Algorithms</h4><span
+                    class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">CSE-202</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600"
+                  style="font-family: Inter, sans-serif;"><span>Semester 3</span><span
+                    class="flex items-center gap-1"><i class="ri-group-line"></i>48 students</span></div>
+              </div>
+              <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Database Management Systems</h4><span
+                    class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">CSE-305</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600"
+                  style="font-family: Inter, sans-serif;"><span>Semester 5</span><span
+                    class="flex items-center gap-1"><i class="ri-group-line"></i>42 students</span></div>
+              </div>
+              <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Machine Learning</h4><span
+                    class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">CSE-401</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600"
+                  style="font-family: Inter, sans-serif;"><span>Semester 7</span><span
+                    class="flex items-center gap-1"><i class="ri-group-line"></i>35 students</span></div>
+              </div>
+              <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-300 transition-colors">
+                <div class="flex items-start justify-between mb-2">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Programming Fundamentals</h4><span
+                    class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded">CSE-102</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-600"
+                  style="font-family: Inter, sans-serif;"><span>Semester 1</span><span
+                    class="flex items-center gap-1"><i class="ri-group-line"></i>52 students</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">Areas
+              of Specialization</h3>
+            <div class="flex flex-wrap gap-2"><span
+                class="px-4 py-2 bg-blue-50 text-blue-700 text-sm font-medium rounded-lg"
+                style="font-family: Inter, sans-serif;">Machine Learning</span><span
+                class="px-4 py-2 bg-blue-50 text-blue-700 text-sm font-medium rounded-lg"
+                style="font-family: Inter, sans-serif;">Data Structures</span><span
+                class="px-4 py-2 bg-blue-50 text-blue-700 text-sm font-medium rounded-lg"
+                style="font-family: Inter, sans-serif;">Algorithms</span><span
+                class="px-4 py-2 bg-blue-50 text-blue-700 text-sm font-medium rounded-lg"
+                style="font-family: Inter, sans-serif;">Database Systems</span></div>
+          </div>
+          <div class="bg-white rounded-xl p-6" style="box-shadow: rgba(0, 0, 0, 0.06) 0px 4px 20px;">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4" style="font-family: Poppins, sans-serif;">Awards
+              &amp; Achievements</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-4 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-10 h-10 bg-yellow-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-trophy-line text-yellow-600"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">Best
+                    Teacher Award</h4>
+                  <p class="text-xs text-gray-600" style="font-family: Inter, sans-serif;">BIIT • 2023</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-10 h-10 bg-yellow-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-trophy-line text-yellow-600"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Research Excellence Award</h4>
+                  <p class="text-xs text-gray-600" style="font-family: Inter, sans-serif;">Bangladesh Computer
+                    Society • 2022</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-10 h-10 bg-yellow-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-trophy-line text-yellow-600"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Outstanding Publication Award</h4>
+                  <p class="text-xs text-gray-600" style="font-family: Inter, sans-serif;">IEEE Bangladesh Section
+                    • 2021</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4 pb-3 border-b border-gray-100 last:border-0 last:pb-0">
+                <div class="w-10 h-10 bg-yellow-50 rounded-lg flex items-center justify-center flex-shrink-0"><i
+                    class="ri-trophy-line text-yellow-600"></i></div>
+                <div class="flex-1">
+                  <h4 class="text-sm font-semibold text-gray-900" style="font-family: Poppins, sans-serif;">
+                    Innovation in Teaching Award</h4>
+                  <p class="text-xs text-gray-600" style="font-family: Inter, sans-serif;">BIIT • 2020</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </main>
+</body>
+<!-- main script -->
+<script src="script/main.js"></script>
+
+</html>
